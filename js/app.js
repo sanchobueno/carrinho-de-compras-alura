@@ -1,3 +1,6 @@
+let totalGeral;
+limpar();
+
 function adicionar() {
     //recuperar valores, nome do produto, quantidade, valor
     let produto = document.getElementById("produto").value;
@@ -16,10 +19,15 @@ function adicionar() {
         </section>`;
 
     //atualizar o total
+    totalGeral = totalGeral + preco;
+    let campoTotal = document.getElementById("valor-total");
+    campoTotal.textContent = `R$${totalGeral}`;
+    document.getElementById("quantidade").value = 0;
 }
 
 function limpar(){
-    document.getElementById("produto").value = "";
-    document.getElementById("quantidade").value = "";
-    document.getElementById("valor").value = "";
+    totalGeral = 0;
+    document.getElementById("lista-produtos").innerHTML = "";
+    document.getElementById("valor-total").innerHTML = "R$ 0";
+
 }
